@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build the Case — Conversation Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEF2F3; --panel:#FFFFFF; --sidebar:#1A5F73; --teal:#2F6E83; --teal-pale:#E4EDEF;
+    --navy:#002147; --burgundy:#8B2635; --copper:#C76A2E; --copper-pale:#F5E3D6;
+    --mustard:#CFAC00; --mustard-pale:#FAF3D4; --slate:#8A97A0; --text-soft:#3C4A52;
+    --shadow:0 2px 10px rgba(0,33,71,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);font-family:'Inter',sans-serif;color:var(--text-soft);}
+  h1,h2,h3{font-family:'Raleway',sans-serif;color:var(--navy);}
+  .mono{font-family:'DM Mono',monospace;}
+  .app{display:flex;min-height:100vh;}
+
+  /* Sidebar */
+  .sidebar{width:270px;flex-shrink:0;background:linear-gradient(180deg,var(--sidebar),#123f4d);color:#fff;padding:28px 22px;display:flex;flex-direction:column;}
+  .sidebar h1{color:#fff;font-size:21px;font-weight:800;margin:0 0 8px;}
+  .sidebar .tagline{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.5;margin-bottom:22px;}
+  .progress-track{height:6px;background:rgba(255,255,255,0.18);border-radius:6px;overflow:hidden;margin-bottom:6px;}
+  .progress-fill{height:100%;background:var(--copper);border-radius:6px;transition:width .3s ease;}
+  .progress-label{font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,0.6);text-align:right;margin-bottom:24px;}
+  .side-item{display:flex;gap:12px;align-items:flex-start;padding:11px 10px;border-radius:10px;cursor:pointer;margin-bottom:4px;transition:background .15s;}
+  .side-item:hover{background:rgba(255,255,255,0.08);}
+  .side-item.active{background:rgba(255,255,255,0.16);}
+  .side-num{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;}
+  .side-item.done .side-num{background:var(--copper);border-color:var(--copper);}
+  .side-title{font-weight:700;font-size:14px;color:#fff;}
+  .side-sub{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:2px;}
+  .reset-btn{margin-top:auto;background:transparent;border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:11px;border-radius:8px;cursor:pointer;}
+  .reset-btn:hover{background:rgba(255,255,255,0.1);}
+
+  /* Main */
+  .main{flex:1;padding:40px 48px;max-width:900px;}
+  .badge{font-family:'DM Mono',monospace;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+  .seg-title{font-size:32px;font-weight:800;margin:0 0 22px;}
+
+  .concept{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:24px 26px;margin-bottom:16px;border-left:5px solid var(--teal);}
+  .concept.azure{border-left-color:#2F6E83;}
+  .concept.mauve{border-left-color:var(--burgundy);}
+  .concept .clabel{font-family:'DM Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+  .concept.mauve .clabel{color:var(--burgundy);}
+  .concept p{margin:0 0 10px;font-size:15px;line-height:1.55;}
+  .concept p:last-child{margin-bottom:0;}
+  .concept .inset{background:var(--bg);border-radius:10px;padding:14px 16px;margin-top:10px;}
+  .concept .inset .before{color:var(--slate);font-size:14px;text-decoration:line-through;margin-bottom:4px;}
+  .concept .inset .after{color:var(--navy);font-weight:700;font-size:15px;}
+
+  .tool-panel{background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px;}
+  .tool-head{background:var(--navy);color:#fff;padding:16px 24px;display:flex;gap:14px;align-items:center;}
+  .tool-head .sq{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+  .tool-head .l{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.6);}
+  .tool-head .n{font-weight:700;font-size:16px;}
+  .tool-body{padding:24px;}
+  .tool-lead{font-size:14px;color:var(--slate);margin:0 0 18px;line-height:1.5;}
+
+  label.field{display:block;font-weight:700;font-size:13px;color:var(--navy);margin-bottom:6px;}
+  textarea, input[type=text]{width:100%;border:1.5px solid #DDE4E7;border-radius:10px;padding:11px 13px;font-family:'Inter',sans-serif;font-size:14px;color:var(--text-soft);resize:vertical;}
+  textarea:focus, input:focus{outline:none;border-color:var(--teal);}
+  .hint{font-size:12px;color:var(--slate);margin:2px 0 8px;}
+
+  .gen-btn{background:var(--navy);color:#fff;border:none;padding:13px 20px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;width:100%;margin-top:6px;}
+  .gen-btn:hover{background:#00305f;}
+  .gen-btn.secondary{background:transparent;border:1.5px solid var(--navy);color:var(--navy);}
+  .gen-btn.secondary:hover{background:var(--teal-pale);}
+  .btn-row{display:flex;gap:10px;margin-top:6px;}
+  .btn-row .gen-btn{margin-top:0;}
+
+  .output-card{background:var(--teal-pale);border-radius:10px;padding:16px 18px;margin-top:16px;display:none;}
+  .output-card.show{display:block;}
+  .output-card.warn{background:var(--copper-pale);}
+  .output-card .ol{font-family:'DM Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+  .output-card.warn .ol{color:var(--copper);}
+  .check-row{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:7px;line-height:1.45;}
+  .check-row:last-child{margin-bottom:0;}
+  .check-ico{flex-shrink:0;}
+  .check-row.pass .check-ico{color:#2F7D4F;}
+  .check-row.fail .check-ico{color:var(--burgundy);}
+
+  .nav-row{display:flex;gap:12px;margin-top:6px;}
+  .nav-btn{flex:1;padding:13px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy);}
+  .nav-btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .nav-btn.primary:hover{background:#255567;}
+  .nav-btn:hover{background:var(--teal-pale);}
+
+  /* Card sort */
+  .quickadd-row{display:flex;gap:10px;margin-bottom:16px;}
+  .quickadd-row input{flex:1;}
+  .quickadd-row button{background:var(--copper);color:#fff;border:none;border-radius:10px;padding:0 18px;font-weight:700;font-size:14px;cursor:pointer;}
+  .pile-tray{background:var(--bg);border:1.5px dashed #C7D1D5;border-radius:10px;padding:14px;margin-bottom:18px;min-height:56px;}
+  .pile-tray-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--slate);margin-bottom:10px;}
+  .pile-empty{font-size:13px;color:var(--slate);font-style:italic;}
+  .card-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .pile-card{background:#fff;border:1.5px solid #DDE4E7;border-radius:9px;padding:9px 11px;font-size:13px;max-width:260px;box-shadow:0 1px 3px rgba(0,0,0,0.06);cursor:grab;}
+  .pile-card.flagged{border-color:var(--copper);}
+  .pile-card-text{margin-bottom:6px;color:var(--text-soft);line-height:1.4;}
+  .pile-card-flag{font-size:11px;color:var(--copper);font-weight:700;margin-bottom:6px;}
+  .pile-card-actions{display:flex;flex-wrap:wrap;gap:5px;}
+  .pile-card-actions button{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.5px;border:1px solid #DDE4E7;background:var(--bg);color:var(--text-soft);border-radius:6px;padding:4px 7px;cursor:pointer;}
+  .pile-card-actions button:hover{background:var(--teal-pale);}
+  .pile-card-actions button.del{color:var(--burgundy);}
+
+  .pyr-zone{border-radius:12px;padding:16px;margin-bottom:12px;min-height:70px;transition:box-shadow .15s;}
+  .pyr-zone.dragover{box-shadow:0 0 0 2px var(--teal) inset;}
+  .pyr-zone-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;}
+  .pyr-zone-num{font-family:'DM Mono',monospace;font-weight:700;font-size:13px;}
+  .pyr-zone-title{font-weight:700;font-size:14px;}
+  .pyr-zone-sub{font-size:12px;color:var(--slate);margin-left:auto;}
+  .pyr-zone.point{background:#fff;border:2px solid var(--navy);}
+  .pyr-zone.point .pyr-zone-num,.pyr-zone.point .pyr-zone-title{color:var(--navy);}
+  .pyr-zone.sowhat{background:#fff;border:2px solid var(--teal);}
+  .pyr-zone.sowhat .pyr-zone-num,.pyr-zone.sowhat .pyr-zone-title{color:var(--teal);}
+  .pyr-zone.evidence{background:var(--copper-pale);border:2px dashed var(--copper);}
+  .pyr-zone.evidence .pyr-zone-num,.pyr-zone.evidence .pyr-zone-title{color:#8a5220;}
+
+  .transition-note{background:var(--mustard-pale);border-left:4px solid var(--mustard);border-radius:8px;padding:12px 15px;font-size:13px;color:#5a4a00;margin-top:14px;}
+
+  .plan-block{background:var(--navy);color:#fff;border-radius:14px;padding:22px 24px;margin-top:22px;}
+  .plan-block .ol{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:#9db6c4;margin-bottom:10px;}
+  .plan-block pre{background:rgba(0,0,0,0.2);border-radius:10px;padding:16px;font-family:'DM Mono',monospace;font-size:12px;line-height:1.6;white-space:pre-wrap;max-height:340px;overflow:auto;margin:0 0 14px;}
+
+  @media (max-width:900px){
+    .app{flex-direction:column;}
+    .sidebar{width:100%;}
+    .main{padding:26px 18px;max-width:100%;}
+    .seg-title{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="sidebar">
+    <h1>Build the Case</h1>
+    <div class="tagline">Lead with the point, not the pile. A quick prep before a high-stakes conversation.</div>
+    <div class="progress-track"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+    <div class="progress-label" id="progLabel">0%</div>
+    <div id="sideList"></div>
+    <button class="reset-btn" id="resetBtn">Reset this plan</button>
+  </div>
+  <div class="main" id="mainArea"></div>
+</div>
+
+<script>
+const STORE_KEY = 'buildthecase_mini_v1';
+
+const segments = [
+  { title:"Lead with the Point", sub:"OPENING" },
+  { title:"Build the Case", sub:"STRUCTURE" },
+  { title:"Speak Their Language", sub:"AUDIENCE" },
+  { title:"Size the Ask", sub:"THE ASK" }
+];
+
+let state = {
+  blufInput:'',
+  pileCards:[],      // {id, text, zone: 'unsorted'|'point'|'sowhat'|'evidence'}
+  nextCardId:1,
+  nowWhat:'',
+  caresAbout:'',
+  aboutFocus:'',     // 'me' | 'them'
+  askAck:'',         // 'yes' | 'not_yet' | 'not_sure'
+  askSize:'',        // 'small' | 'moderate' | 'big'
+  askOwnWords:''
+};
+let done = [false,false,false,false];
+let active = 0;
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw){
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed.state || {});
+      done = parsed.done || done;
+      active = parsed.active || 0;
+    }
+  }catch(e){}
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify({state, done, active})); }catch(e){}
+}
+
+function render(){
+  renderSidebar();
+  renderMain();
+  saveState();
+}
+
+function renderSidebar(){
+  const doneCount = done.filter(Boolean).length;
+  const pct = Math.round((doneCount/segments.length)*100);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progLabel').textContent = pct + '%';
+  const list = document.getElementById('sideList');
+  list.innerHTML = segments.map((s,i)=>`
+    <div class="side-item ${i===active?'active':''} ${done[i]?'done':''}" data-goto="${i}">
+      <div class="side-num">${done[i]?'✓':(i+1)}</div>
+      <div>
+        <div class="side-title">${s.title}</div>
+        <div class="side-sub">${s.sub}</div>
+      </div>
+    </div>
+  `).join('');
+  list.querySelectorAll('[data-goto]').forEach(el=>{
+    el.addEventListener('click', ()=>{ active = parseInt(el.dataset.goto); render(); window.scrollTo(0,0); });
+  });
+}
+
+function navRow(){
+  return `
+    <div class="nav-row">
+      <button class="nav-btn" id="btnComplete">Mark complete</button>
+      <button class="nav-btn primary" id="btnContinue">${active < segments.length-1 ? 'Save & continue →' : 'Save'}</button>
+    </div>
+  `;
+}
+
+function bindNav(){
+  document.getElementById('btnComplete').addEventListener('click', ()=>{
+    done[active] = true;
+    render();
+  });
+  document.getElementById('btnContinue').addEventListener('click', ()=>{
+    done[active] = true;
+    if (active < segments.length-1){ active++; }
+    render();
+    window.scrollTo(0,0);
+  });
+}
+
+function renderMain(){
+  const s = segments[active];
+  let body = '';
+  if (active===0) body = bodyStep1();
+  else if (active===1) body = bodyStep2();
+  else if (active===2) body = bodyStep3();
+  else if (active===3) body = bodyStep4();
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="badge">Step ${active+1} of ${segments.length} · ${s.sub}</div>
+    <h1 class="seg-title">${s.title}</h1>
+    ${body}
+    ${navRow()}
+  `;
+  bindNav();
+  if (active===0) bindStep1();
+  else if (active===1) bindStep2();
+  else if (active===2) bindStep3();
+  else if (active===3) bindStep4();
+}
+
+/* ---------- STEP 1: Lead with the Point ---------- */
+function bodyStep1(){
+  return `
+    <div class="concept azure">
+      <div class="clabel">📌 BLUF — bottom line up front</div>
+      <p>Lead with the bottom line, not the backstory. The documentation, examples, and emails are footnotes — they back up your case if asked, they don't open it.</p>
+      <div class="inset">
+        <div class="before">So, things have been kind of complicated...</div>
+        <div class="after">I'm concerned the current reporting setup is undermining my ability to do the role. I'd like to walk you through what I'm seeing.</div>
+      </div>
+    </div>
+    <div class="concept mauve">
+      <div class="clabel">🔺 The pyramid principle</div>
+      <p>Start with the main point — the top of the pyramid. Then the reasons that support it. Evidence comes last, and only if asked. Decision makers think in decisions, not details.</p>
+    </div>
+
+    <div class="tool-panel">
+      <div class="tool-head">
+        <div class="sq">✓</div>
+        <div><div class="l">Activity</div><div class="n">Write your opening line</div></div>
+      </div>
+      <div class="tool-body">
+        <p class="tool-lead">Write the actual sentence you'd open with — the way you'd really say it. This checks it against a few real patterns, it doesn't rewrite it for you.</p>
+        <label class="field" for="blufInput">Your opening sentence</label>
+        <textarea id="blufInput" rows="3" maxlength="240" placeholder="Example: I wanted to talk with you about a concern with the launch.">${state.blufInput}</textarea>
+        <button class="gen-btn" id="btnCheckBluf">Check my opening</button>
+        <div class="output-card" id="blufOut"><div class="ol">What this sentence is doing</div><div id="blufChecks"></div></div>
+      </div>
+    </div>
+  `;
+}
+function bindStep1(){
+  document.getElementById('blufInput').addEventListener('input', e=>{ state.blufInput = e.target.value; saveState(); });
+  document.getElementById('btnCheckBluf').addEventListener('click', checkBluf);
+  if (state.blufInput) checkBluf();
+}
+function checkBluf(){
+  const input = document.getElementById('blufInput').value.trim();
+  const out = document.getElementById('blufOut');
+  const checksEl = document.getElementById('blufChecks');
+  if (!input){ out.classList.remove('show'); return; }
+  const wordCount = input.split(/\s+/).filter(Boolean).length;
+  const firstEight = input.split(/\s+/).slice(0,8).join(' ').toLowerCase();
+  const lower = input.toLowerCase();
+  const results = [];
+  const historyPattern = /\b(since|for the past|for months|for years|over the last|this has been going on|has been (happening|going on)|a while now)\b/i;
+  results.push(historyPattern.test(input)
+    ? {pass:false, text:"This reaches for history before naming the issue. Try opening with what's happening now."}
+    : {pass:true, text:"No history or time-lapse language up front."});
+  const requestPattern = /\b(need|want you to|i'd like you to|i need you to|require|must)\b/i;
+  results.push(requestPattern.test(firstEight)
+    ? {pass:false, text:"This leads with the ask instead of the issue. State what's happening first — the request comes later."}
+    : {pass:true, text:"Doesn't front-load a request."});
+  const evidenceWordPattern = /\b(documentation|paperwork|records?|notes?|emails?|printouts?|files?|spreadsheets?|screenshots?|examples?|proof|evidence|receipts?)\b/i;
+  const evidenceAnnouncePattern = /\b(i have|i've got|i got|i brought|i pulled together|i want (you )?to (show|see)|i wanna show|i'd like to show|let me show you|here('s| is)|i can show you)\b/i;
+  const concretePattern = /\b(launch(es)?|deadlines?|budgets?|clients?|teams?|projects?|reports?|reporting|process(es)?|data|timelines?|deliver(y|ies|able|ables)?|handoffs?|meetings?|reviews?|decisions?|polic(y|ies)|schedules?|scopes?|qualit(y|ies)|staffing|setups?|workloads?|communications?|conflicts?|assignments?|responsibilit(y|ies)|capacit(y|ies)|bandwidth|resources?|roles?|performance|feedback|behaviors?|conduct|boundar(y|ies)|credit|raises?|promotions?|compensations?)\b/i;
+  const leadsWithEvidence = evidenceWordPattern.test(lower) && (evidenceAnnouncePattern.test(lower) || !concretePattern.test(lower));
+  results.push(leadsWithEvidence
+    ? {pass:false, text:"This leads with your documentation or evidence instead of your point. That's the footnote, not the opener — say what's actually going on first, then offer to show the material if asked."}
+    : {pass:true, text:"Doesn't lead with documentation or evidence."});
+  const vaguePattern = /\b(things|stuff|the situation|some issues|a lot going on|a lot of)\b/i;
+  const noConcreteTopic = !concretePattern.test(lower) && (vaguePattern.test(lower) || leadsWithEvidence);
+  results.push(noConcreteTopic
+    ? {pass:false, text:"This doesn't yet say what the conversation is actually about. Name the specific issue, not just that you have material on it."}
+    : {pass:true, text:"Names something specific enough to follow."});
+  results.push(wordCount > 35
+    ? {pass:false, text:"Long enough that the listener may lose the point before you get to it. Try trimming it."}
+    : {pass:true, text:"Short enough to hold onto."});
+  checksEl.innerHTML = results.map(r=>`<div class="check-row ${r.pass?'pass':'fail'}"><span class="check-ico">${r.pass?'✓':'!'}</span><span>${r.text}</span></div>`).join('');
+  out.className = 'output-card show' + (results.some(r=>!r.pass) ? ' warn' : '');
+}
+
+/* ---------- STEP 2: Build the Case (card sort) ---------- */
+function evidenceFlag(text){
+  const pattern = /\b(again|documented|example|examples|third time|three times|since (january|february|march|april|may|june|july|august|september|october|november|december)|\d{1,2}\/\d{1,2}|for (the past|months|years)|email|attachment|screenshot|spreadsheet|report shows|data shows)\b/i;
+  return pattern.test(text);
+}
+function bodyStep2(){
+  const zones = ['point','sowhat','evidence'];
+  const unsorted = state.pileCards.filter(c=>c.zone==='unsorted');
+  return `
+    <div class="concept azure">
+      <div class="clabel">🧱 What, So What, Now What</div>
+      <p><strong>What.</strong> The situation, stated as fact — no interpretation. <strong>So What.</strong> The impact, sorted by what it costs the business or team, not what it costs you personally. <strong>Now What.</strong> The specific next step you're requesting today, not your ultimate goal.</p>
+    </div>
+    <div class="concept mauve">
+      <div class="clabel">⚠ Where this goes wrong</div>
+      <p>So What becomes a second story instead of an impact statement — and documentation gets used to open the case instead of backing it up. Cap it: one reason, one example. The rest stays in reserve.</p>
+    </div>
+
+    <div class="tool-panel">
+      <div class="tool-head">
+        <div class="sq">🧱</div>
+        <div><div class="l">Activity</div><div class="n">Sort your pile</div></div>
+      </div>
+      <div class="tool-body">
+        <p class="tool-lead">Add each raw thought as its own short card — the way you'd actually say it, unfiltered. Then sort each card into where it belongs. Anything that reads like evidence gets flagged if you put it up top.</p>
+
+        <div class="quickadd-row">
+          <input type="text" id="cardInput" maxlength="140" placeholder="e.g. He's changed direction three times this month">
+          <button id="btnAddCard">Add card</button>
+        </div>
+
+        <div class="pile-tray">
+          <div class="pile-tray-label">Your pile (unsorted)</div>
+          <div class="card-list" id="unsortedList">${unsorted.length ? '' : '<div class="pile-empty">Add a few raw thoughts above — one at a time.</div>'}</div>
+        </div>
+
+        <div class="pyr-zone point" id="zone-point" data-zone="point">
+          <div class="pyr-zone-head"><span class="pyr-zone-num">1</span><span class="pyr-zone-title">The Point (What)</span><span class="pyr-zone-sub">say this first</span></div>
+          <div class="card-list" id="list-point"></div>
+        </div>
+        <div class="pyr-zone sowhat" id="zone-sowhat" data-zone="sowhat">
+          <div class="pyr-zone-head"><span class="pyr-zone-num">2</span><span class="pyr-zone-title">Why It Matters (So What)</span><span class="pyr-zone-sub">the cost, not the story</span></div>
+          <div class="card-list" id="list-sowhat"></div>
+        </div>
+        <div class="pyr-zone evidence" id="zone-evidence" data-zone="evidence">
+          <div class="pyr-zone-head"><span class="pyr-zone-num">3</span><span class="pyr-zone-title">Evidence to Hold in Reserve</span><span class="pyr-zone-sub">only if asked</span></div>
+          <div class="card-list" id="list-evidence"></div>
+        </div>
+
+        <div class="divider" style="height:6px;"></div>
+        <label class="field" for="nowWhatInput">Now What — the specific step you're asking for today</label>
+        <textarea id="nowWhatInput" rows="2" maxlength="200" placeholder="Example: I'd like us to agree on a process for communicating scope changes before work is reassigned.">${state.nowWhat}</textarea>
+
+        <button class="gen-btn" id="btnBuildCase" style="margin-top:14px;">Build my case</button>
+        <div class="output-card" id="caseOut"><div class="ol">Your case, assembled</div><div id="caseOutBody"></div></div>
+      </div>
+    </div>
+  `;
+}
+
+function cardHtml(c){
+  const flagged = evidenceFlag(c.text) && c.zone==='point';
+  const zoneButtons = ['point','sowhat','evidence'].filter(z=>z!==c.zone)
+    .map(z=>`<button data-move="${z}" data-id="${c.id}">${z==='point'?'→ Point':z==='sowhat'?'→ So What':'→ Evidence'}</button>`).join('');
+  const backBtn = c.zone!=='unsorted' ? `<button data-move="unsorted" data-id="${c.id}">↺ unsorted</button>` : '';
+  return `
+    <div class="pile-card ${flagged?'flagged':''}" draggable="true" data-id="${c.id}">
+      <div class="pile-card-text">${escapeHtml(c.text)}</div>
+      ${flagged ? '<div class="pile-card-flag">Reads like evidence — consider moving to Evidence</div>' : ''}
+      <div class="pile-card-actions">${zoneButtons}${backBtn}<button class="del" data-del="${c.id}">✕ remove</button></div>
+    </div>
+  `;
+}
+function escapeHtml(str){ const d=document.createElement('div'); d.textContent=str; return d.innerHTML; }
+
+function renderCardLists(){
+  const buckets = {unsorted:[], point:[], sowhat:[], evidence:[]};
+  state.pileCards.forEach(c=>buckets[c.zone].push(c));
+  const unsortedEl = document.getElementById('unsortedList');
+  if (unsortedEl) unsortedEl.innerHTML = buckets.unsorted.length ? buckets.unsorted.map(cardHtml).join('') : '<div class="pile-empty">Add a few raw thoughts above — one at a time.</div>';
+  ['point','sowhat','evidence'].forEach(z=>{
+    const el = document.getElementById('list-'+z);
+    if (el) el.innerHTML = buckets[z].map(cardHtml).join('');
+  });
+  // bind move/delete buttons
+  document.querySelectorAll('[data-move]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = parseInt(btn.dataset.id);
+      const card = state.pileCards.find(c=>c.id===id);
+      if (card){ card.zone = btn.dataset.move; saveState(); renderCardLists(); }
+    });
+  });
+  document.querySelectorAll('[data-del]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = parseInt(btn.dataset.del);
+      state.pileCards = state.pileCards.filter(c=>c.id!==id);
+      saveState(); renderCardLists();
+    });
+  });
+  // drag and drop (desktop enhancement)
+  document.querySelectorAll('.pile-card').forEach(el=>{
+    el.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain', el.dataset.id); });
+  });
+  document.querySelectorAll('.pyr-zone, .pile-tray').forEach(zoneEl=>{
+    zoneEl.addEventListener('dragover', e=>{ e.preventDefault(); zoneEl.classList.add('dragover'); });
+    zoneEl.addEventListener('dragleave', ()=>{ zoneEl.classList.remove('dragover'); });
+    zoneEl.addEventListener('drop', e=>{
+      e.preventDefault(); zoneEl.classList.remove('dragover');
+      const id = parseInt(e.dataTransfer.getData('text/plain'));
+      const card = state.pileCards.find(c=>c.id===id);
+      if (!card) return;
+      const targetZone = zoneEl.dataset.zone || 'unsorted';
+      card.zone = targetZone;
+      saveState(); renderCardLists();
+    });
+  });
+}
+
+function bindStep2(){
+  renderCardLists();
+  document.getElementById('btnAddCard').addEventListener('click', addCard);
+  document.getElementById('cardInput').addEventListener('keydown', e=>{ if (e.key==='Enter'){ e.preventDefault(); addCard(); } });
+  document.getElementById('nowWhatInput').addEventListener('input', e=>{ state.nowWhat = e.target.value; saveState(); });
+  document.getElementById('btnBuildCase').addEventListener('click', buildCase);
+  if (state.pileCards.some(c=>c.zone!=='unsorted') || state.nowWhat) buildCase();
+}
+function addCard(){
+  const input = document.getElementById('cardInput');
+  const text = input.value.trim();
+  if (!text) return;
+  state.pileCards.push({ id: state.nextCardId++, text, zone:'unsorted' });
+  input.value = '';
+  saveState();
+  renderCardLists();
+}
+function buildCase(){
+  const out = document.getElementById('caseOut');
+  const body = document.getElementById('caseOutBody');
+  const point = state.pileCards.filter(c=>c.zone==='point').map(c=>c.text).join('. ');
+  const sowhat = state.pileCards.filter(c=>c.zone==='sowhat').map(c=>c.text).join('. ');
+  const evidence = state.pileCards.filter(c=>c.zone==='evidence').map(c=>c.text).join('. ');
+  const nowWhat = document.getElementById('nowWhatInput').value.trim();
+  state.nowWhat = nowWhat;
+  saveState();
+
+  const warnings = [];
+  if (!point) warnings.push("Nothing is sorted into The Point yet — that's what you lead with.");
+  const flaggedInPoint = state.pileCards.filter(c=>c.zone==='point' && evidenceFlag(c.text));
+  if (flaggedInPoint.length) warnings.push(`${flaggedInPoint.length} card${flaggedInPoint.length>1?'s':''} in The Point still read${flaggedInPoint.length>1?'':'s'} like evidence — consider moving to Evidence.`);
+  if (!nowWhat) warnings.push("Now What is empty — name the specific step you're asking for today.");
+
+  body.innerHTML = `
+    <div style="margin-bottom:10px;"><strong style="color:var(--navy);">What:</strong> ${point ? escapeHtml(point) : '<em>not sorted yet</em>'}</div>
+    <div style="margin-bottom:10px;"><strong style="color:var(--navy);">So What:</strong> ${sowhat ? escapeHtml(sowhat) : '<em>not sorted yet</em>'}</div>
+    <div style="margin-bottom:10px;"><strong style="color:var(--navy);">Now What:</strong> ${nowWhat ? escapeHtml(nowWhat) : '<em>not entered yet</em>'}</div>
+    <div style="margin-bottom:${warnings.length?'6px':'0'};color:var(--slate);font-size:13px;"><strong>Held in reserve:</strong> ${evidence ? escapeHtml(evidence) : '<em>nothing yet</em>'}</div>
+    ${warnings.length ? warnings.map(w=>`<div class="check-row fail" style="margin-top:8px;"><span class="check-ico">!</span><span>${w}</span></div>`).join('') : ''}
+  `;
+  out.className = 'output-card show' + (warnings.length ? ' warn' : '');
+}
+
+/* ---------- STEP 3: Speak Their Language ---------- */
+function bodyStep3(){
+  return `
+    <div class="concept azure">
+      <div class="clabel">🎯 Their world, not just yours</div>
+      <p>Talk in terms of the other person's interests, not your own. What do they care about — clients, risk, results, reputation? What pressure are they under? A hard conversation pulls your attention toward what happened to you. Persuasion means pointing it outward, toward what would move them.</p>
+      <div class="inset">
+        <div class="before">I feel stuck.</div>
+        <div class="after">This is blocking the client deliverable timeline and creating risk for the team's Q3 numbers.</div>
+      </div>
+    </div>
+
+    <div class="tool-panel">
+      <div class="tool-head">
+        <div class="sq">🔍</div>
+        <div><div class="l">Activity</div><div class="n">Check your framing</div></div>
+      </div>
+      <div class="tool-body">
+        <p class="tool-lead">One line, then one honest call.</p>
+        <label class="field" for="caresInput">In one line — what does this person care about most here?</label>
+        <input type="text" id="caresInput" maxlength="140" placeholder="Example: Keeping the client deliverable on schedule." value="${escapeHtml(state.caresAbout)}">
+
+        <div style="height:16px;"></div>
+        <label class="field">Your opening line — does it talk about what happened to you, or what it's costing them?</label>
+        <div class="btn-row">
+          <button class="gen-btn secondary" id="btnAboutMe">About me</button>
+          <button class="gen-btn secondary" id="btnAboutThem">About them</button>
+        </div>
+        <div class="output-card" id="framingOut"><div class="ol">Read</div><div id="framingBody"></div></div>
+      </div>
+    </div>
+  `;
+}
+function bindStep3(){
+  document.getElementById('caresInput').addEventListener('input', e=>{ state.caresAbout = e.target.value; saveState(); });
+  document.getElementById('btnAboutMe').addEventListener('click', ()=>{ state.aboutFocus='me'; saveState(); renderFraming(); });
+  document.getElementById('btnAboutThem').addEventListener('click', ()=>{ state.aboutFocus='them'; saveState(); renderFraming(); });
+  if (state.aboutFocus) renderFraming();
+}
+function renderFraming(){
+  const out = document.getElementById('framingOut');
+  const body = document.getElementById('framingBody');
+  if (state.aboutFocus==='me'){
+    body.innerHTML = `That's the natural version — but it's shaped around what happened to you, not what would move them. Try rewriting your opening line so it lands on ${state.caresAbout ? '"'+escapeHtml(state.caresAbout)+'"' : 'what they care about most'} instead.`;
+    out.className = 'output-card show warn';
+  } else {
+    body.innerHTML = `Good — that's aimed at what moves them, not just what you're carrying. Keep that framing when you open.`;
+    out.className = 'output-card show';
+  }
+}
+
+/* ---------- STEP 4: Size the Ask ---------- */
+function bodyStep4(){
+  return `
+    <div class="concept azure">
+      <div class="clabel">⚖ Six kinds of asks</div>
+      <p>Exploratory, evidence-seeking, collaborative, a small pilot, a specific interim step, or the ultimate ask. Which one fits depends on how much the room has already agreed to, not on how badly you want it.</p>
+    </div>
+
+    <div class="tool-panel">
+      <div class="tool-head">
+        <div class="sq">⚖</div>
+        <div><div class="l">Activity</div><div class="n">Size your ask</div></div>
+      </div>
+      <div class="tool-body">
+        <p class="tool-lead">Two quick calls, then say it in your own words.</p>
+
+        <label class="field">Has this person already clearly agreed the problem is real?</label>
+        <div class="btn-row">
+          <button class="gen-btn secondary" data-ack="yes">Yes</button>
+          <button class="gen-btn secondary" data-ack="not_yet">Not yet</button>
+          <button class="gen-btn secondary" data-ack="not_sure">Not sure</button>
+        </div>
+
+        <div style="height:16px;"></div>
+        <label class="field">How big is your ultimate goal compared to what's realistic today?</label>
+        <div class="btn-row">
+          <button class="gen-btn secondary" data-size="small">Small adjustment</button>
+          <button class="gen-btn secondary" data-size="moderate">Moderate change</button>
+          <button class="gen-btn secondary" data-size="big">Big structural change</button>
+        </div>
+
+        <div style="height:16px;"></div>
+        <label class="field" for="askOwnWords">Your ask, in your own words</label>
+        <textarea id="askOwnWords" rows="2" maxlength="180" placeholder="Example: I want agreement to review the documented pattern together.">${state.askOwnWords}</textarea>
+
+        <button class="gen-btn" id="btnCheckAsk" style="margin-top:14px;">Check my ask</button>
+        <div class="output-card" id="askOut"><div class="ol">Recommended sizing</div><div id="askBody"></div></div>
+      </div>
+    </div>
+
+    <div class="plan-block">
+      <div class="ol">Full conversation plan</div>
+      <p style="color:#c9d6de;font-size:13px;margin:0 0 14px;">Pulls everything from Steps 1–4 into one page you can bring into the room.</p>
+      <button class="gen-btn secondary" id="btnGenPlan" style="background:transparent;border-color:#fff;color:#fff;">Generate full plan</button>
+      <div id="planWrap" style="display:none;margin-top:14px;">
+        <pre id="planText"></pre>
+        <div class="btn-row">
+          <button class="gen-btn secondary" id="btnCopyPlan" style="background:transparent;border-color:#fff;color:#fff;">Copy plan</button>
+          <button class="gen-btn secondary" id="btnDownloadPlan" style="background:transparent;border-color:#fff;color:#fff;">Download as text</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function bindStep4(){
+  document.querySelectorAll('[data-ack]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ state.askAck = btn.dataset.ack; saveState(); highlightAskButtons(); });
+  });
+  document.querySelectorAll('[data-size]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ state.askSize = btn.dataset.size; saveState(); highlightAskButtons(); });
+  });
+  document.getElementById('askOwnWords').addEventListener('input', e=>{ state.askOwnWords = e.target.value; saveState(); });
+  document.getElementById('btnCheckAsk').addEventListener('click', checkAsk);
+  document.getElementById('btnGenPlan').addEventListener('click', generatePlan);
+  document.getElementById('btnCopyPlan').addEventListener('click', copyPlan);
+  document.getElementById('btnDownloadPlan').addEventListener('click', downloadPlan);
+  highlightAskButtons();
+  if (state.askAck && state.askSize) checkAsk();
+}
+function highlightAskButtons(){
+  document.querySelectorAll('[data-ack]').forEach(btn=>{
+    btn.style.background = btn.dataset.ack===state.askAck ? 'var(--teal-pale)' : 'transparent';
+  });
+  document.querySelectorAll('[data-size]').forEach(btn=>{
+    btn.style.background = btn.dataset.size===state.askSize ? 'var(--teal-pale)' : 'transparent';
+  });
+}
+function checkAsk(){
+  const out = document.getElementById('askOut');
+  const body = document.getElementById('askBody');
+  if (!state.askAck || !state.askSize){
+    body.innerHTML = 'Make both calls above first.';
+    out.className = 'output-card show warn';
+    return;
+  }
+  let rec = '';
+  let warn = false;
+  if (state.askAck==='yes' && state.askSize==='small') rec = "A small pilot or specific interim step fits — the room has already agreed there's a real problem.";
+  else if (state.askAck==='yes' && state.askSize==='moderate') rec = "Collaborative or a specific interim request fits well here.";
+  else if (state.askAck==='yes' && state.askSize==='big') { rec = "This may be ready for the fuller ask — but double-check objections have actually been addressed, not just assumed."; warn = true; }
+  else if (state.askAck==='not_yet') { rec = "Stay exploratory or evidence-seeking. Invite their reaction before proposing a specific step."; warn = state.askSize==='big'; }
+  else { rec = "Play it safe with an exploratory ask until you have a clearer read on where they stand."; warn = state.askSize==='big'; }
+
+  body.innerHTML = `<div style="margin-bottom:10px;">${rec}</div><div style="color:var(--navy);font-weight:700;">Your ask: ${state.askOwnWords ? escapeHtml(state.askOwnWords) : '<em>not entered yet</em>'}</div>`;
+  out.className = 'output-card show' + (warn ? ' warn' : '');
+}
+
+/* ---------- Full plan ---------- */
+function generatePlan(){
+  const point = state.pileCards.filter(c=>c.zone==='point').map(c=>c.text).join('. ') || '[not sorted]';
+  const sowhat = state.pileCards.filter(c=>c.zone==='sowhat').map(c=>c.text).join('. ') || '[not sorted]';
+  const evidence = state.pileCards.filter(c=>c.zone==='evidence').map(c=>c.text).join('. ') || '[none held in reserve]';
+  const text = `BUILD THE CASE — CONVERSATION PLAN
+=====================================
+
+STEP 1 — LEAD WITH THE POINT
+Opening line: ${state.blufInput || '[not entered]'}
+
+STEP 2 — BUILD THE CASE
+What: ${point}
+So What: ${sowhat}
+Now What: ${state.nowWhat || '[not entered]'}
+Held in reserve (only if asked): ${evidence}
+
+STEP 3 — SPEAK THEIR LANGUAGE
+What they care about most: ${state.caresAbout || '[not entered]'}
+
+STEP 4 — SIZE THE ASK
+Have they acknowledged the problem: ${state.askAck || '[not entered]'}
+Size of ultimate goal vs. today: ${state.askSize || '[not entered]'}
+Your ask: ${state.askOwnWords || '[not entered]'}
+`;
+  window._planText = text;
+  document.getElementById('planText').textContent = text;
+  document.getElementById('planWrap').style.display = 'block';
+}
+function copyPlan(){
+  const text = window._planText || '';
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).catch(()=>{});
+  }
+}
+function downloadPlan(){
+  const text = window._planText || '';
+  const blob = new Blob([text], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'build-the-case-plan.txt';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ---------- Reset ---------- */
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  const btn = document.getElementById('resetBtn');
+  if (btn.dataset.confirming !== 'true'){
+    btn.dataset.confirming = 'true';
+    btn.textContent = 'Click again to confirm reset';
+    setTimeout(()=>{ btn.dataset.confirming='false'; btn.textContent='Reset this plan'; }, 4000);
+    return;
+  }
+  btn.dataset.confirming = 'false';
+  btn.textContent = 'Reset this plan';
+  state = { blufInput:'', pileCards:[], nextCardId:1, nowWhat:'', caresAbout:'', aboutFocus:'', askAck:'', askSize:'', askOwnWords:'' };
+  done = [false,false,false,false];
+  active = 0;
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  render();
+});
+
+loadState();
+render();
+</script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
